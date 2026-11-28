@@ -1,120 +1,657 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Viborita Neón - Git Collab</title>
-    <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viborita Neón — Completo (E2)</title>
+<style>
+
+        :root {
+
+            --bg-dark: #070b14;
+
+            --panel-bg: rgba(15, 23, 42, 0.88);
+
+            --canvas-bg: #050811;
+
+            --neon-cyan: #00f5d4;
+
+            --neon-blue: #00bbf9;
+
+            --neon-purple: #9b5de5;
+
+            --neon-pink: #ff2a85;
+
+            --text-main: #f1f5f9;
+
+            --text-muted: #94a3b8;
+
+        }
+ 
         * {
+
             box-sizing: border-box;
+
             margin: 0;
+
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
 
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+        }
+ 
         body {
-            background-color: #0b0e17;
-            color: #e0f7fa;
+
+            min-height: 100vh;
+
             display: flex;
+
             justify-content: center;
+
             align-items: center;
-            height: 100vh;
-        }
 
-        .game-container {
+            padding: 20px;
+
+            color: var(--text-main);
+
+            background:
+
+                radial-gradient(circle at 20% 20%, rgba(0, 245, 212, 0.14), transparent 40%),
+
+                radial-gradient(circle at 80% 80%, rgba(155, 93, 229, 0.18), transparent 45%),
+
+                var(--bg-dark);
+
+        }
+ 
+        .game-card {
+
+            background: var(--panel-bg);
+
+            backdrop-filter: blur(12px);
+
+            border: 1px solid rgba(0, 245, 212, 0.35);
+
+            border-radius: 20px;
+
+            padding: 24px 28px;
+
             text-align: center;
-            background: #131826;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 0 25px rgba(0, 240, 255, 0.25);
-            border: 1px solid #00f0ff;
-        }
 
+            box-shadow:
+
+                0 0 30px rgba(0, 187, 249, 0.18),
+
+                0 20px 50px rgba(0, 0, 0, 0.6);
+
+        }
+ 
         h1 {
-            color: #00f0ff;
-            text-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
-            margin-bottom: 15px;
-        }
 
+            font-size: 1.8rem;
+
+            letter-spacing: 0.5px;
+
+            margin-bottom: 12px;
+
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-blue), var(--neon-purple));
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+            filter: drop-shadow(0 0 10px rgba(0, 245, 212, 0.25));
+
+        }
+ 
+        /* Agregado por E2: Barra de puntajes */
+
+        .hud {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 14px;
+
+            margin-bottom: 14px;
+
+        }
+ 
+        .stat-pill {
+
+            padding: 6px 14px;
+
+            border-radius: 999px;
+
+            background: rgba(5, 8, 17, 0.85);
+
+            border: 1px solid rgba(0, 187, 249, 0.35);
+
+            font-size: 0.92rem;
+
+            color: var(--text-muted);
+
+        }
+ 
+        .stat-pill span {
+
+            color: var(--neon-cyan);
+
+            font-weight: 700;
+
+        }
+ 
+        .board-wrapper {
+
+            position: relative;
+
+            display: inline-block;
+
+            border-radius: 14px;
+
+            padding: 4px;
+
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+
+            box-shadow: 0 0 22px rgba(155, 93, 229, 0.35);
+
+        }
+ 
         canvas {
-            background-color: #07090f;
-            border: 2px solid #7b2cbf;
-            box-shadow: 0 0 15px rgba(123, 44, 191, 0.5);
-            display: block;
-            margin: 0 auto;
-        }
 
-        .controls {
-            margin-top: 15px;
-            font-size: 0.9rem;
-            color: #94a3b8;
+            display: block;
+
+            width: 400px;
+
+            height: 400px;
+
+            max-width: 82vw;
+
+            max-height: 82vw;
+
+            border-radius: 11px;
+
+            background-color: var(--canvas-bg);
+
         }
-    </style>
+ 
+        .controls {
+
+            margin-top: 14px;
+
+            font-size: 0.9rem;
+
+            color: var(--text-muted);
+
+        }
+ 
+        .key-badge {
+
+            display: inline-block;
+
+            padding: 2px 7px;
+
+            margin: 0 2px;
+
+            border-radius: 6px;
+
+            font-size: 0.8rem;
+
+            color: var(--neon-cyan);
+
+            background: rgba(0, 245, 212, 0.1);
+
+            border: 1px solid rgba(0, 245, 212, 0.3);
+
+        }
+ 
+        /* Agregado por E2: Botón de reinicio */
+
+        #restartBtn {
+
+            margin-top: 16px;
+
+            padding: 10px 22px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            font-size: 0.95rem;
+
+            font-weight: 600;
+
+            color: #050811;
+
+            cursor: pointer;
+
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-blue));
+
+            box-shadow: 0 0 18px rgba(0, 245, 212, 0.35);
+
+            transition: transform 0.15s ease, filter 0.2s ease;
+
+        }
+ 
+        #restartBtn:hover {
+
+            filter: brightness(1.1);
+
+            transform: translateY(-1px);
+
+        }
+ 
+        #restartBtn:active {
+
+            transform: translateY(0);
+
+        }
+</style>
 </head>
 <body>
-    <div class="game-container">
-        <h1>🐍 Viborita Neón</h1>
-        <canvas id="gameCanvas" width="400" height="400"></canvas>
-        <p class="controls">Usa las flechas del teclado para moverte</p>
-    </div>
+<div class="game-card">
+<h1>🐍 Viborita Neón</h1>
+ 
+        <div class="hud">
+<div class="stat-pill">Puntaje: <span id="score">0</span></div>
+<div class="stat-pill">Récord: <span id="bestScore">0</span></div>
+</div>
+ 
+        <div class="board-wrapper">
+<canvas id="gameCanvas" width="400" height="400"></canvas>
+</div>
+ 
+        <p class="controls">
 
+            Muévete con <span class="key-badge">↑</span> <span class="key-badge">↓</span> <span class="key-badge">←</span> <span class="key-badge">→</span>
+</p>
+ 
+        <button id="restartBtn" onclick="restartGame()">Reiniciar partida</button>
+</div>
+ 
     <script>
+
         const canvas = document.getElementById("gameCanvas");
+
         const ctx = canvas.getContext("2d");
 
-        const box = 20;
-        let snake = [{ x: 9 * box, y: 10 * box }];
-        let food = {
-            x: Math.floor(Math.random() * 19 + 1) * box,
-            y: Math.floor(Math.random() * 19 + 1) * box
-        };
+        const scoreEl = document.getElementById("score");
+
+        const bestScoreEl = document.getElementById("bestScore");
+ 
+        const gridSize = 20;
+
+        const tileCount = canvas.width / gridSize;
+ 
+        let snake = [];
+
         let direction = "RIGHT";
 
-        document.addEventListener("keydown", changeDirection);
+        let nextDirection = "RIGHT";
 
-        function changeDirection(event) {
-            if (event.key === "ArrowLeft" && direction !== "RIGHT") direction = "LEFT";
-            else if (event.key === "ArrowUp" && direction !== "DOWN") direction = "UP";
-            else if (event.key === "ArrowRight" && direction !== "LEFT") direction = "RIGHT";
-            else if (event.key === "ArrowDown" && direction !== "UP") direction = "DOWN";
-        }
+        let food = { x: 0, y: 0 };
 
-        function draw() {
-            ctx.fillStyle = "#07090f";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        let score = 0;
 
-            for (let i = 0; i < snake.length; i++) {
-                ctx.fillStyle = i === 0 ? "#00f0ff" : "#3a86ff";
-                ctx.fillRect(snake[i].x, snake[i].y, box, box);
-                ctx.strokeStyle = "#07090f";
-                ctx.strokeRect(snake[i].x, snake[i].y, box, box);
+        let bestScore = Number(localStorage.getItem("snakeBestScore") || 0);
+
+        let isGameOver = false;
+
+        let gameInterval = null;
+ 
+        bestScoreEl.textContent = bestScore;
+ 
+        document.addEventListener("keydown", handleKeyDown);
+ 
+        function handleKeyDown(e) {
+
+            if (["ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown"].includes(e.key)) {
+
+                e.preventDefault();
+
             }
 
-            ctx.fillStyle = "#ff007f";
-            ctx.fillRect(food.x, food.y, box, box);
+            if (e.key === "ArrowLeft" && direction !== "RIGHT") nextDirection = "LEFT";
 
-            let snakeX = snake[0].x;
-            let snakeY = snake[0].y;
+            else if (e.key === "ArrowUp" && direction !== "DOWN") nextDirection = "UP";
 
-            if (direction === "LEFT") snakeX -= box;
-            if (direction === "UP") snakeY -= box;
-            if (direction === "RIGHT") snakeX += box;
-            if (direction === "DOWN") snakeY += box;
+            else if (e.key === "ArrowRight" && direction !== "LEFT") nextDirection = "RIGHT";
 
-            if (snakeX === food.x && snakeY === food.y) {
-                food = {
-                    x: Math.floor(Math.random() * 19 + 1) * box,
-                    y: Math.floor(Math.random() * 19 + 1) * box
+            else if (e.key === "ArrowDown" && direction !== "UP") nextDirection = "DOWN";
+
+        }
+ 
+        function spawnFood() {
+
+            let candidate;
+
+            do {
+
+                candidate = {
+
+                    x: Math.floor(Math.random() * tileCount) * gridSize,
+
+                    y: Math.floor(Math.random() * tileCount) * gridSize
+
                 };
-            } else {
-                snake.pop();
+
+            } while (snake.some(seg => seg.x === candidate.x && seg.y === candidate.y));
+
+            return candidate;
+
+        }
+ 
+        function drawGrid() {
+
+            ctx.strokeStyle = "rgba(148, 163, 184, 0.06)";
+
+            ctx.lineWidth = 1;
+
+            for (let i = 0; i <= tileCount; i++) {
+
+                ctx.beginPath();
+
+                ctx.moveTo(i * gridSize, 0);
+
+                ctx.lineTo(i * gridSize, canvas.height);
+
+                ctx.stroke();
+ 
+                ctx.beginPath();
+
+                ctx.moveTo(0, i * gridSize);
+
+                ctx.lineTo(canvas.width, i * gridSize);
+
+                ctx.stroke();
+
             }
 
-            let newHead = { x: snakeX, y: snakeY };
-            snake.unshift(newHead);
         }
+ 
+        function drawFood() {
 
-        let game = setInterval(draw, 120);
-    </script>
+            const pulse = Math.sin(Date.now() * 0.008) * 2 + 2;
+
+            ctx.save();
+
+            ctx.shadowColor = "#ff2a85";
+
+            ctx.shadowBlur = 14;
+
+            ctx.fillStyle = "#ff2a85";
+
+            ctx.beginPath();
+
+            ctx.arc(
+
+                food.x + gridSize / 2,
+
+                food.y + gridSize / 2,
+
+                gridSize / 2 - 3 + pulse * 0.35,
+
+                0,
+
+                Math.PI * 2
+
+            );
+
+            ctx.fill();
+
+            ctx.restore();
+
+        }
+ 
+        function drawSnake() {
+
+            snake.forEach((segment, index) => {
+
+                const isHead = index === 0;
+
+                ctx.save();
+
+                ctx.shadowColor = isHead ? "#00f5d4" : "#00bbf9";
+
+                ctx.shadowBlur = isHead ? 14 : 7;
+
+                ctx.fillStyle = isHead ? "#00f5d4" : index % 2 === 0 ? "#00bbf9" : "#3a86ff";
+ 
+                const pad = isHead ? 1 : 2;
+
+                ctx.beginPath();
+
+                ctx.roundRect(
+
+                    segment.x + pad,
+
+                    segment.y + pad,
+
+                    gridSize - pad * 2,
+
+                    gridSize - pad * 2,
+
+                    isHead ? 6 : 5
+
+                );
+
+                ctx.fill();
+ 
+                if (isHead) {
+
+                    ctx.shadowBlur = 0;
+
+                    ctx.fillStyle = "#050811";
+
+                    const cx = segment.x + gridSize / 2;
+
+                    const cy = segment.y + gridSize / 2;
+
+                    const offset = 4;
+ 
+                    let eye1 = { x: cx + offset, y: cy - offset };
+
+                    let eye2 = { x: cx + offset, y: cy + offset };
+ 
+                    if (direction === "LEFT") {
+
+                        eye1 = { x: cx - offset, y: cy - offset };
+
+                        eye2 = { x: cx - offset, y: cy + offset };
+
+                    } else if (direction === "UP") {
+
+                        eye1 = { x: cx - offset, y: cy - offset };
+
+                        eye2 = { x: cx + offset, y: cy - offset };
+
+                    } else if (direction === "DOWN") {
+
+                        eye1 = { x: cx - offset, y: cy + offset };
+
+                        eye2 = { x: cx + offset, y: cy + offset };
+
+                    }
+ 
+                    ctx.beginPath();
+
+                    ctx.arc(eye1.x, eye1.y, 2.2, 0, Math.PI * 2);
+
+                    ctx.arc(eye2.x, eye2.y, 2.2, 0, Math.PI * 2);
+
+                    ctx.fill();
+
+                }
+
+                ctx.restore();
+
+            });
+
+        }
+ 
+        // Agregado por E2: Pantalla de Game Over
+
+        function drawGameOver() {
+
+            ctx.save();
+
+            ctx.fillStyle = "rgba(5, 8, 17, 0.82)";
+
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+ 
+            ctx.textAlign = "center";
+
+            ctx.shadowColor = "#ff2a85";
+
+            ctx.shadowBlur = 16;
+
+            ctx.fillStyle = "#ff2a85";
+
+            ctx.font = "bold 32px 'Segoe UI', sans-serif";
+
+            ctx.fillText("GAME OVER", canvas.width / 2, canvas.height / 2 - 12);
+ 
+            ctx.shadowBlur = 0;
+
+            ctx.fillStyle = "#e2e8f0";
+
+            ctx.font = "600 16px 'Segoe UI', sans-serif";
+
+            ctx.fillText(`Puntaje final: ${score}`, canvas.width / 2, canvas.height / 2 + 22);
+
+            ctx.restore();
+
+        }
+ 
+        function update() {
+
+            if (isGameOver) return;
+ 
+            direction = nextDirection;
+ 
+            let headX = snake[0].x;
+
+            let headY = snake[0].y;
+ 
+            if (direction === "LEFT") headX -= gridSize;
+
+            if (direction === "RIGHT") headX += gridSize;
+
+            if (direction === "UP") headY -= gridSize;
+
+            if (direction === "DOWN") headY += gridSize;
+ 
+            const ateFood = headX === food.x && headY === food.y;
+
+            if (ateFood) {
+
+                score += 10;
+
+                scoreEl.textContent = score;
+
+                if (score > bestScore) {
+
+                    bestScore = score;
+
+                    bestScoreEl.textContent = bestScore;
+
+                    localStorage.setItem("snakeBestScore", bestScore);
+
+                }
+
+                food = spawnFood();
+
+            } else {
+
+                snake.pop();
+
+            }
+ 
+            const newHead = { x: headX, y: headY };
+ 
+            // Agregado por E2: Colisión con bordes y con el propio cuerpo
+
+            const hitWall =
+
+                headX < 0 || headX >= canvas.width ||
+
+                headY < 0 || headY >= canvas.height;
+
+            const hitSelf = snake.some(seg => seg.x === newHead.x && seg.y === newHead.y);
+ 
+            if (hitWall || hitSelf) {
+
+                isGameOver = true;
+
+                clearInterval(gameInterval);
+
+                drawGameOver();
+
+                return;
+
+            }
+ 
+            snake.unshift(newHead);
+
+        }
+ 
+        function gameLoop() {
+
+            ctx.fillStyle = "#050811";
+
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+ 
+            drawGrid();
+
+            drawFood();
+
+            update();
+
+            if (!isGameOver) {
+
+                drawSnake();
+
+            }
+
+        }
+ 
+        // Agregado por E2: Reinicio de partida
+
+        function restartGame() {
+
+            clearInterval(gameInterval);
+
+            snake = [
+
+                { x: 9 * gridSize, y: 10 * gridSize },
+
+                { x: 8 * gridSize, y: 10 * gridSize },
+
+                { x: 7 * gridSize, y: 10 * gridSize }
+
+            ];
+
+            direction = "RIGHT";
+
+            nextDirection = "RIGHT";
+
+            score = 0;
+
+            scoreEl.textContent = score;
+
+            isGameOver = false;
+
+            food = spawnFood();
+
+            gameLoop();
+
+            gameInterval = setInterval(gameLoop, 115);
+
+        }
+ 
+        restartGame();
+</script>
 </body>
 </html>
+ 
